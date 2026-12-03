@@ -36,7 +36,7 @@ export function createApp({store = new InMemoryStore(), development = false} = {
       const comments = /^\/api\/tasks\/([a-zA-Z0-9_-]{1,64})\/comments$/.exec(url.pathname);
       if (comments && method === 'POST') {
         const authorId = store.authenticate(req.headers.authorization);
-        return json(res,201,store.addComment({taskId:comments[1],authorId, ...await readJson(req)}));
+        return json(res,201,store.addComment({...await readJson(req),taskId:comments[1],authorId}));
       }
       if (comments && method === 'GET') {
         store.authenticate(req.headers.authorization);
