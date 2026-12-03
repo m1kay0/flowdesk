@@ -25,6 +25,9 @@ test('register, authenticate and post/list comments',async()=>harness(async requ
   const list=await request('/api/tasks/demo/comments','GET',undefined,login.data.token);
   assert.equal(list.status,200);
   assert.equal(list.data.items[0].body,'First note');
+  const spoof=await request('/api/tasks/demo/comments','POST',{body:'Second note',authorId:'other-user',taskId:'other-task'},login.data.token);
+  assert.equal(spoof.data.authorId,c.data.authorId);
+  assert.equal(spoof.data.taskId,'demo');
 }));
 
 test('reset is single use and revokes existing sessions',async()=>harness(async request=>{
